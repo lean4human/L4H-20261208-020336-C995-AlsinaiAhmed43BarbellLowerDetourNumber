@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "d=2 gives two triangles. L=1 gives the direct edge between distinct attachments with no internal bridge vertex. Both can occur together.",
+      "clause": "equal-clique-family",
+      "conclusion": "The target covers every barbell Bb(m,n) of Theorem 2.8 with the stated clique order and bridge length.",
+      "definitions": "The vertex type is the disjoint sum of d left nonattachment vertices, L+1 bridge vertices, and d right nonattachment vertices. Adjacency makes each end clique complete through its attachment and joins consecutive bridge vertices.",
+      "dependencies": "The graph uses Mathlib SimpleGraph on Fin sums. No blanket graph-family assumption is imported.",
+      "hypotheses": "Theorem 2.8 requires identical clique order m≥3 and n≥0 internal bridge vertices. The change of variables d=m−1 and L=n+1 is reversible.",
+      "nonvacuity": "For every allowed pair, the graph is finite and connected and its two attachment vertices are distinct.",
+      "quantifiers": "For every pair of natural numbers d and L satisfying the displayed bounds. The integers in the English and Chinese texts are nonnegative under the same bounds.",
+      "scope_and_credit": "The scope is the equal-clique barbell clause of Alsinai and Ahmed's Problem 4.3. Their Theorem 2.8 specifies the family and gives its upper number n+2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Single vertices satisfy the pairwise test, and the full vertex set is explicitly excluded. A candidate can have strict extensions even when every one-vertex extension fails.",
+      "clause": "native-detour-ddd-and-maximality",
+      "conclusion": "maximalOrders contains precisely the sizes of native sets that satisfy Definition 1.1 and are maximal under inclusion.",
+      "definitions": "pathLengths takes lengths of graph walks satisfying IsPath. detourDistance uses their natural-number supremum. IsDDD combines nonemptiness, properness and the distinct-distance condition.",
+      "dependencies": "Mathlib Walk.IsPath, sSup, Finset and Maximal express the native definitions. They are independent of the arithmetic candidate generator.",
+      "hypotheses": "Connectivity gives a path between each pair and finiteness bounds simple path length by graph order minus one. The singleton walk gives diagonal distance zero.",
+      "nonvacuity": "The graph has more than one vertex and singleton DDD sets. A finite nonempty family has a maximal member.",
+      "quantifiers": "IsDDD tests every outside vertex and each pair of distinct selected vertices. Maximal tests every admissible strict extension.",
+      "scope_and_credit": "The detour and DDD notions and the meaning of inclusion-maximal are taken from Definition 1.1 and the ensuing pp. 1–2 discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty bridge selection may occur with a side chosen, and singleton bridge sets are generated separately. The direct bridge L=1 is included.",
+      "clause": "finite-arithmetic-minimum",
+      "conclusion": "The `min'` branch computes the candidate size claimed in the statement. Every admissible label set occurs in the enumeration because consecutive bridge gaps are odd and two consecutive gaps are equal by midpoint closure.",
+      "definitions": "bridgePointSets generates empty and singleton bridge sets and positive odd-step progressions. withSides adds −d and L+d, admissible imposes the endpoint exclusions and midpoint closure, and candidateOrders maps inclusion-maximal candidates to their sizes.",
+      "dependencies": "The arithmetic uses finite integer labels and decidable tests. It is computable independently of the noncomputable path supremum.",
+      "hypotheses": "If a bridge progression has at least two points, its start, step and step count are all at most L. The side labels are distinct and outside 0 through L.",
+      "nonvacuity": "The entire bridge is generated with step one and no sides, and it passes the midpoint test. A finite nonempty candidate family has an inclusion-maximal member, so the default branch is unreachable.",
+      "quantifiers": "The generator enumerates every admissible bridge progression and all four side choices. Admissibility tests every selected pair at every integral bridge midpoint, and maximality tests every candidate superset.",
+      "scope_and_credit": "The finite arithmetic expression specifies the answer used in the imported problem. The pinned trureturing development establishes it for the whole equal-clique family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lifting argument only needs one available representative of each new side label. The same reasoning covers d=2 and L=1.",
+      "clause": "attainment-and-lower-bound",
+      "conclusion": "The least candidate size is both attained and a lower bound. Bridge observers see absolute label differences, and the only ties seen by the side observers are the respective side–attachment pairs. Label-set extensions can be lifted with the original representatives, which preserves inclusion maximality and cardinality.",
+      "definitions": "Membership in maximalOrders unfolds to an explicit finset witness with Maximal IsDDD and the claimed cardinality. The lower-bound property is the natural-number order on all those cardinalities.",
+      "dependencies": "The standalone target imports Mathlib. The checked adapter uses AlsinaiAhmed.Barbell.lower_detour_different_distance at the fixed upstream commit. The proof establishes equality of the full sets of maximal orders before applying the finite minimum.",
+      "hypotheses": "A proper DDD set cannot select two nonattachment vertices of one clique because any outside vertex sees those two at equal detour distances. At least one outside observer remains in each clique since d≥2.",
+      "nonvacuity": "The full bridge supplies a candidate, finiteness supplies a maximal candidate of least size, and lifting supplies a native witness.",
+      "quantifiers": "The first component supplies a native maximal DDD set at every allowed parameter pair. The second ranges over every native maximal DDD set at that pair.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed the lower-number question in arXiv:2611.26653v1. The formal solution is credited to the cited trureturing declaration at 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a18c697d2792df5623633746bb082e1925ddcd18457e79083b95ad5830179357",
+  "repository": "lean4human/L4H-20261208-020336-C995-AlsinaiAhmed43BarbellLowerDetourNumber",
+  "reviewer_operation": "site-review-ekm0hNRy6J7goQCuuVmXDU0vZxlxuQanf0irHsqRYm4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Checked arXiv:2611.26653v1 at Definition 1.1 and its maximality discussion on pp. 1–2, Theorem 2.8 on p. 6 and Problem 4.3 on p. 13. The frozen bilingual statement and native Lean graph cover every equal-clique barbell in the paper, retain the original DDD and strict-extension conditions, and determine the lower number via an explicit finite calculation. The full equality of orders follows from compression and representative-preserving lifting. IsLeast asserts the lower bound and its attainment. The paper's upper-number theorem and the remaining families in Problem 4.3 retain their own scope and credit.",
+  "source_digest": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01",
+  "target_id": "proposition"
+}

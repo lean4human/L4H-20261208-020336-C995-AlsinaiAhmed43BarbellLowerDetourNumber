@@ -24,6 +24,30 @@
           "value": "下数衡量无法扩充为任何更大 DDD 集合时，集合可以小到什么程度。算术公式只需枚举连桥上的奇步长等差数列，并检验端点排斥及整数中点条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The theorem includes the smallest cliques K_3 and the bridge consisting of a single edge. Size zero is excluded by DDD nonemptiness and the nonempty admissible candidate test.",
+        "correspondence": {
+          "conclusion": "IsLeast requires both a native witness of size A(d,L) and that no inclusion-maximal native DDD set have smaller size.",
+          "correspondence": "Compress each selected nonattachment clique vertex to its side label. Side ties impose the endpoint exclusions and bridge ties impose integral midpoint closure. Odd-step progressions exhaust the possible bridge selections. Lifting label extensions while keeping the representatives preserves maximality and cardinality.",
+          "definitions": "The native graph is the union of two complete graphs and the joining path. Definition 1.1 is represented by IsDDD using the longest native simple path, followed by inclusion maximality in maximalOrders.",
+          "hypotheses": "m≥3 and n≥0 correspond bijectively to d≥2 and L≥1, with m=d+1 and n=L−1.",
+          "reviewer": "site-review-ekm0hNRy6J7goQCuuVmXDU0vZxlxuQanf0irHsqRYm4",
+          "scope": "Only the lower number for the equal-clique barbell family in Theorem 2.8 is registered from Problem 4.3. The paper proves the upper number for this family. The fixed upstream Lean theorem supports the lower-number calculation.",
+          "source_statement": "Problem 4.3 on p. 13 asks for the lower detour different-distance number of barbells. The frozen manuscript covers Bb(m,n) of Theorem 2.8 on p. 6."
+        },
+        "dependencies": "The target imports only Mathlib. The separately checked adapter invokes the pinned barbell theorem, whose proof derives the native detour formula and uses the lollipop progression lemma for a shifted bridge interval.",
+        "domains": "Natural d and L describe two K_(d+1) end cliques joined by a bridge of L edges. Graph vertex sets are finite, and the candidate labels are integers in {−d,0,…,L,L+d}.",
+        "evidence": {
+          "audit_sha256": "b8b1b2d30a5fae673af2c0b4860a182cfd02c56254e6961ee274d6007fda2c45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a18c697d2792df5623633746bb082e1925ddcd18457e79083b95ad5830179357"
+        },
+        "nonvacuity": "The full bridge interval is admissible, and the native bridge vertices form a proper DDD set. Finite inclusion maximality and cardinality preservation give a nonempty order set and an achieved minimum.",
+        "preparer": "site-publication-d24ed19d796d45407854d54ac2d715faccd49d1d",
+        "reviewer": "site-review-ekm0hNRy6J7goQCuuVmXDU0vZxlxuQanf0irHsqRYm4",
+        "source_sha256": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01",
+        "target_digest": "d6fbb7b0209af5af37adb4f4f2a9c6c2034b5aef47d1d2b3a291908727250ec0"
+      },
       "source": {
         "authors": [
           "Ammar Alsinai",
@@ -35,7 +59,7 @@
         "revision": "d24ed19d796d45407854d54ac2d715faccd49d1d",
         "sha256": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6fbb7b0209af5af37adb4f4f2a9c6c2034b5aef47d1d2b3a291908727250ec0"
     }
   }
