@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Thus the paper's parameters are $m=d+1$ and $n=L-1$.",
+      "id": "equal-clique-family",
+      "lean_fragment": "∀ d L : ℕ, 2 ≤ d → 1 ≤ L → IsLeast (maximalOrders d L) (arithmeticNumber d L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A detour different-distance (DDD) set is a nonempty proper vertex set $S$ such that for every $w\\notin S$, the distances $D(w,x)$ for $x\\in S$ are pairwise distinct.",
+      "id": "native-detour-ddd-and-maximality",
+      "lean_fragment": "Maximal IsDDD S ∧ S.card = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Among these candidates take those maximal under inclusion and let $A(d,L)$ be the least cardinality of these maximal candidates. The whole bridge interval is a candidate.",
+      "id": "finite-arithmetic-minimum",
+      "lean_fragment": "if h : (candidateOrders d L).Nonempty then (candidateOrders d L).min' h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that some inclusion-maximal DDD set has cardinality $A(d,L)$ and that every inclusion-maximal DDD set has cardinality at least $A(d,L)$.",
+      "id": "attainment-and-lower-bound",
+      "lean_fragment": "IsLeast (maximalOrders d L) (arithmeticNumber d L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d24ed19d796d45407854d54ac2d715faccd49d1d",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives a finite arithmetic calculation for every equal-clique barbell. It requires a native DDD set attaining the returned value and a lower bound for every inclusion-maximal native DDD set.",
+      "credit": "Ammar Alsinai and Hanan Ahmed posed this subquestion in Problem 4.3 of arXiv:2611.26653v1 and calculated the upper number in Theorem 2.8. The pinned trureturing result gives the lower-number formal solution.",
+      "motivation": "The lower detour different-distance number identifies the smallest size of a selected set that no other valid selection strictly contains. The two cliques and their joining path allow the calculation to be made using integer labels.",
+      "statement": "Determine the lower detour different-distance number of every barbell in Theorem 2.8 by showing that it equals the following finite arithmetic minimum $A(d,L)$.\n\nNumber the joining path vertices $0,1,\\ldots,L$. Form the empty set, each singleton in this interval, and each progression $\\{a,a+q,\\ldots,a+hq\\}$ with integers $a\\ge0$, $q\\ge1$ odd, $h\\ge1$, and $a+hq\\le L$. Independently adjoin or omit each of the labels $-d$ and $L+d$. Keep the nonempty sets that exclude co-occurrence of $-d$ with $0$ and of $L+d$ with $L$ and contain every integer $k\\in[0,L]$ with $2k=x+y$ for a pair of their labels $x,y$. Among these candidates take those maximal under inclusion and let $A(d,L)$ be the least cardinality of these maximal candidates. The whole bridge interval is a candidate.\n\nShow that some inclusion-maximal DDD set has cardinality $A(d,L)$ and that every inclusion-maximal DDD set has cardinality at least $A(d,L)$.",
+      "title": "The Lower Detour Different-Distance Number of Equal-Clique Barbells (Alsinai–Ahmed, Problem 4.3)"
+    },
+    "zh": {
+      "contribution": "命题给出所有等端团杠铃图的有限算术计算，并要求存在达到所得值的原图包含极大集且每个这样的集合均达到该下界。",
+      "credit": "Ammar Alsinai 与 Hanan Ahmed 在 arXiv:2611.26653v1 的第 4.3 题提出这个子问，并在定理 2.8 求得上数。固定版本的 trureturing 定理给出下数的形式化证明。",
+      "motivation": "绕行异距下数衡量按包含关系已无法扩充的绕行异距集合最小可以有多大。等端团杠铃图的两团和连桥使这个数可以用整数标签求出。",
+      "statement": "求定理 2.8 中每个杠铃图的绕行异距下数，证明它等于以下有限算术最小值 $A(d,L)$。\n\n把连桥顶点依次编号为 $0,1,\\ldots,L$。列出空集、区间内所有单点集，以及等差数列集合 $\\{a,a+q,\\ldots,a+hq\\}$，其中 $a,q,h$ 均为整数，$a\\ge0$，$q\\ge1$ 且为奇数，$h\\ge1$，$a+hq\\le L$。对两个标签 $-d$ 和 $L+d$ 分别选择加入或省略。保留所有满足下述条件的非空集合。$-d$ 与 $0$ 不同时出现，$L+d$ 与 $L$ 不同时出现。若集合中的标签 $x,y$ 满足 $2k=x+y$，其中 $k$ 是 $[0,L]$ 内的整数，则 $k$ 也属于该集合。在保留的候选中取所有按包含关系极大的集合，以其最小基数为 $A(d,L)$。整个连桥区间是候选之一。\n\n证明存在基数为 $A(d,L)$ 的包含极大 DDD 集合，且每个包含极大 DDD 集合的基数至少为 $A(d,L)$。",
+      "title": "等端团杠铃图的绕行异距下数（Alsinai–Ahmed 第 4.3 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020336-C995-AlsinaiAhmed43BarbellLowerDetourNumber",
+  "review_scope": {
+    "boundary_cases": "The theorem includes the smallest cliques K_3 and the bridge consisting of a single edge. Size zero is excluded by DDD nonemptiness and the nonempty admissible candidate test.",
+    "correspondence": {
+      "conclusion": "IsLeast requires both a native witness of size A(d,L) and that no inclusion-maximal native DDD set have smaller size.",
+      "correspondence": "Compress each selected nonattachment clique vertex to its side label. Side ties impose the endpoint exclusions and bridge ties impose integral midpoint closure. Odd-step progressions exhaust the possible bridge selections. Lifting label extensions while keeping the representatives preserves maximality and cardinality.",
+      "definitions": "The native graph is the union of two complete graphs and the joining path. Definition 1.1 is represented by IsDDD using the longest native simple path, followed by inclusion maximality in maximalOrders.",
+      "hypotheses": "m≥3 and n≥0 correspond bijectively to d≥2 and L≥1, with m=d+1 and n=L−1.",
+      "reviewer": "site-review-ekm0hNRy6J7goQCuuVmXDU0vZxlxuQanf0irHsqRYm4",
+      "scope": "Only the lower number for the equal-clique barbell family in Theorem 2.8 is registered from Problem 4.3. The paper proves the upper number for this family. The fixed upstream Lean theorem supports the lower-number calculation.",
+      "source_statement": "Problem 4.3 on p. 13 asks for the lower detour different-distance number of barbells. The frozen manuscript covers Bb(m,n) of Theorem 2.8 on p. 6."
+    },
+    "dependencies": "The target imports only Mathlib. The separately checked adapter invokes the pinned barbell theorem, whose proof derives the native detour formula and uses the lollipop progression lemma for a shifted bridge interval.",
+    "domains": "Natural d and L describe two K_(d+1) end cliques joined by a bridge of L edges. Graph vertex sets are finite, and the candidate labels are integers in {−d,0,…,L,L+d}.",
+    "nonvacuity": "The full bridge interval is admissible, and the native bridge vertices form a proper DDD set. Finite inclusion maximality and cardinality preservation give a nonempty order set and an achieved minimum.",
+    "preparer": "site-publication-d24ed19d796d45407854d54ac2d715faccd49d1d",
+    "reviewer": "site-review-ekm0hNRy6J7goQCuuVmXDU0vZxlxuQanf0irHsqRYm4",
+    "source_sha256": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01",
+    "target_digest": "d6fbb7b0209af5af37adb4f4f2a9c6c2034b5aef47d1d2b3a291908727250ec0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ammar Alsinai",
+      "Hanan Ahmed"
+    ],
+    "locator": "§4, Problem 4.3, p. 13, lower number for barbells. Theorem 2.8, p. 6, defines the family. Definition 1.1 and the discussion on pp. 1–2 define DDD sets and inclusion maximality.",
+    "path": "README.md",
+    "prior_credit": "Alsinai and Ahmed posed the lower-number question in Problem 4.3 and determined the upper number for the equal-clique barbell in Theorem 2.8. The pinned trureturing theorem cited above gives a Lean proof of the finite arithmetic minimum for the lower number over the entire equal-clique barbell family.",
+    "revision": "d24ed19d796d45407854d54ac2d715faccd49d1d",
+    "sha256": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01"
+  },
+  "source_digest": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01",
+  "sources": {
+    "README.md": {
+      "sha256": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Data.Finset.Prod\n\n/-- The nonattachment vertices of the left clique, the bridge, and the nonattachment vertices\nof the right clique, respectively. -/\nabbrev BarbellProblem43.Vertex (d L : ℕ) := Fin d ⊕ (Fin (L + 1) ⊕ Fin d)\n\nopen BarbellProblem43\n\n/-- The two cliques have order `d + 1` and are joined by a bridge of `L` edges. -/\ndef BarbellProblem43.barbell (d L : ℕ) : SimpleGraph (Vertex d L) where\n  Adj x y := match x, y with\n    | .inl a, .inl b => a ≠ b\n    | .inl _, .inr (.inl j) | .inr (.inl j), .inl _ => j.val = 0\n    | .inr (.inl i), .inr (.inl j) => i.val + 1 = j.val ∨ j.val + 1 = i.val\n    | .inr (.inr _), .inr (.inl j) | .inr (.inl j), .inr (.inr _) => j.val = L\n    | .inr (.inr a), .inr (.inr b) => a ≠ b\n    | _, _ => False\n  symm.symm := by\n    rintro (a | a | a) (b | b | b) <;>\n      first | exact fun h => h | exact Ne.symm | exact Or.symm\n  loopless.irrefl := by\n    rintro (a | a | a)\n    · exact fun h => h rfl\n    · change ¬ (a.val + 1 = a.val ∨ a.val + 1 = a.val)\n      omega\n    · exact fun h => h rfl\n\n/-- Edge lengths of native simple walks between the two vertices. -/\ndef BarbellProblem43.pathLengths {d L : ℕ} (x y : Vertex d L) : Set ℕ :=\n  {r | ∃ p : (barbell d L).Walk x y, p.IsPath ∧ p.length = r}\n\n/-- The greatest native simple-walk length between the two vertices. -/\nnoncomputable def BarbellProblem43.detourDistance {d L : ℕ} (x y : Vertex d L) : ℕ :=\n  sSup (pathLengths x y)\n\n/-- A nonempty proper set whose distinct vertices have different detour distances\nfrom every outside vertex. -/\ndef BarbellProblem43.IsDDD {d L : ℕ} (S : Finset (Vertex d L)) : Prop :=\n  S.Nonempty ∧ S ≠ Finset.univ ∧\n    ∀ w ∉ S, ∀ x ∈ S, ∀ y ∈ S, x ≠ y →\n      detourDistance w x ≠ detourDistance w y\n\n/-- The orders of detour different-distance sets maximal under inclusion. -/\ndef BarbellProblem43.maximalOrders (d L : ℕ) : Set ℕ :=\n  {r | ∃ S : Finset (Vertex d L), Maximal IsDDD S ∧ S.card = r}\n\n/-- The empty set, singletons, and positive odd-step progressions in the bridge interval. -/\ndef BarbellProblem43.bridgePointSets (L : ℕ) : Finset (Finset ℕ) :=\n  let starts := Finset.range (L + 1)\n  let indices := starts.product (starts.product starts)\n  insert ∅ ((starts.image fun a => {a}) ∪\n    ((indices.filter fun t =>\n        t.2.1 % 2 = 1 ∧ 1 ≤ t.2.2 ∧ t.1 + t.2.1 * t.2.2 ≤ L).image\n      fun t => (Finset.range (t.2.2 + 1)).image fun i => t.1 + t.2.1 * i))\n\n/-- A bridge set with the selected side labels adjoined. -/\ndef BarbellProblem43.withSides (d L : ℕ) (T : Finset ℕ) (left right : Bool) : Finset ℤ :=\n  (T.image fun i : ℕ => (i : ℤ)) ∪\n    (if left then {-(d : ℤ)} else ∅) ∪\n    (if right then {(L : ℤ) + d} else ∅)\n\n/-- The two side labels and all integer bridge coordinates. -/\ndef BarbellProblem43.labels (d L : ℕ) : Finset ℤ :=\n  insert (-(d : ℤ)) (insert ((L : ℤ) + d) (Finset.Icc 0 (L : ℤ)))\n\n/-- Nonemptiness, the two endpoint exclusions, and closure under integral bridge midpoints. -/\ndef BarbellProblem43.admissible (d L : ℕ) (S : Finset ℤ) : Prop :=\n  S.Nonempty ∧\n  (-(d : ℤ) ∈ S → 0 ∉ S) ∧\n  ((L : ℤ) + d ∈ S → (L : ℤ) ∉ S) ∧\n  ∀ x ∈ labels d L, ∀ y ∈ labels d L,\n    x ∈ S → y ∈ S → ∀ k ∈ Finset.Icc (0 : ℤ) L, 2 * k = x + y → k ∈ S\n\n/-- The arithmetic tests quantify over finite sets of labels and midpoints. -/\ninstance BarbellProblem43.admissibleDecidable (d L : ℕ) : DecidablePred (admissible d L) := by\n  intro S\n  unfold admissible\n  infer_instance\n\n/-- All generated label sets satisfying the arithmetic admissibility conditions. -/\ndef BarbellProblem43.candidates (d L : ℕ) : Finset (Finset ℤ) :=\n  ((bridgePointSets L).biUnion fun T =>\n    {withSides d L T false false, withSides d L T false true,\n     withSides d L T true false, withSides d L T true true}).filter (admissible d L)\n\n/-- The admissible candidates with no strict candidate superset. -/\ndef BarbellProblem43.maximalCandidates (d L : ℕ) : Finset (Finset ℤ) :=\n  (candidates d L).filter fun S =>\n    ((candidates d L).filter fun T => S ⊆ T ∧ S ≠ T) = ∅\n\n/-- Cardinalities of inclusion-maximal arithmetic candidates. -/\ndef BarbellProblem43.candidateOrders (d L : ℕ) : Finset ℕ :=\n  (maximalCandidates d L).image Finset.card\n\n/-- Minimum of the finite order set, with zero as the default for an empty order set. -/\ndef BarbellProblem43.arithmeticNumber (d L : ℕ) : ℕ :=\n  if h : (candidateOrders d L).Nonempty then (candidateOrders d L).min' h else 0\n\n/-- The computed minimum is attained by an inclusion-maximal native DDD set\nand bounds the cardinality of every such set from below. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d L : ℕ, 2 ≤ d → 1 ≤ L → IsLeast (maximalOrders d L) (arithmeticNumber d L)\n",
+    "state": "preparing",
+    "target_digest": "d6fbb7b0209af5af37adb4f4f2a9c6c2034b5aef47d1d2b3a291908727250ec0"
+  },
+  "target_id": "proposition"
+}
