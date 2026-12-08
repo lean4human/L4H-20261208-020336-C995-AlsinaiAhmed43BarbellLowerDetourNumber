@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020336-C995-AlsinaiAhmed43BarbellLowerDetourNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the lower detour different-distance number of every barbell in Theorem 2.8 by showing that it equals the following finite arithmetic minimum $A(d,L)$.\n\nNumber the joining path vertices $0,1,\\ldots,L$. Form the empty set, each singleton in this interval, and each progression $\\{a,a+q,\\ldots,a+hq\\}$ with integers $a\\ge0$, $q\\ge1$ odd, $h\\ge1$, and $a+hq\\le L$. Independently adjoin or omit each of the labels $-d$ and $L+d$. Keep the nonempty sets that exclude co-occurrence of $-d$ with $0$ and of $L+d$ with $L$ and contain every integer $k\\in[0,L]$ with $2k=x+y$ for a pair of their labels $x,y$. Among these candidates take those maximal under inclusion and let $A(d,L)$ be the least cardinality of these maximal candidates. The whole bridge interval is a candidate.\n\nShow that some inclusion-maximal DDD set has cardinality $A(d,L)$ and that every inclusion-maximal DDD set has cardinality at least $A(d,L)$.",
+          "title": "The Lower Detour Different-Distance Number of Equal-Clique Barbells (Alsinai–Ahmed, Problem 4.3)",
+          "value": "The lower number measures how small a DDD set can be once it cannot be extended to any strictly larger DDD set. The arithmetic formula computes it by testing odd-step bridge progressions, endpoint exclusions and integer midpoints."
+        },
+        "zh": {
+          "statement": "求定理 2.8 中每个杠铃图的绕行异距下数，证明它等于以下有限算术最小值 $A(d,L)$。\n\n把连桥顶点依次编号为 $0,1,\\ldots,L$。列出空集、区间内所有单点集，以及等差数列集合 $\\{a,a+q,\\ldots,a+hq\\}$，其中 $a,q,h$ 均为整数，$a\\ge0$，$q\\ge1$ 且为奇数，$h\\ge1$，$a+hq\\le L$。对两个标签 $-d$ 和 $L+d$ 分别选择加入或省略。保留所有满足下述条件的非空集合。$-d$ 与 $0$ 不同时出现，$L+d$ 与 $L$ 不同时出现。若集合中的标签 $x,y$ 满足 $2k=x+y$，其中 $k$ 是 $[0,L]$ 内的整数，则 $k$ 也属于该集合。在保留的候选中取所有按包含关系极大的集合，以其最小基数为 $A(d,L)$。整个连桥区间是候选之一。\n\n证明存在基数为 $A(d,L)$ 的包含极大 DDD 集合，且每个包含极大 DDD 集合的基数至少为 $A(d,L)$。",
+          "title": "等端团杠铃图的绕行异距下数（Alsinai–Ahmed 第 4.3 题）",
+          "value": "下数衡量无法扩充为任何更大 DDD 集合时，集合可以小到什么程度。算术公式只需枚举连桥上的奇步长等差数列，并检验端点排斥及整数中点条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ammar Alsinai",
+          "Hanan Ahmed"
+        ],
+        "locator": "§4, Problem 4.3, p. 13, lower number for barbells. Theorem 2.8, p. 6, defines the family. Definition 1.1 and the discussion on pp. 1–2 define DDD sets and inclusion maximality.",
+        "path": "README.md",
+        "prior_credit": "Alsinai and Ahmed posed the lower-number question in Problem 4.3 and determined the upper number for the equal-clique barbell in Theorem 2.8. The pinned trureturing theorem cited above gives a Lean proof of the finite arithmetic minimum for the lower number over the entire equal-clique barbell family.",
+        "revision": "d24ed19d796d45407854d54ac2d715faccd49d1d",
+        "sha256": "c0e3897d93f9995c4d256b3aa59267f0e3770ddd421d1025281939d7d5c77a01"
+      },
+      "state": "preparing",
+      "target_digest": "d6fbb7b0209af5af37adb4f4f2a9c6c2034b5aef47d1d2b3a291908727250ec0"
+    }
+  }
 }
